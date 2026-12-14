@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f5f7f0">
+  <meta name="referrer" content="no-referrer">
+  <meta name="description" content="涵涵宵宵的早睡日历，记录早睡打卡，解锁小宋的礼物。">
+  <title>涵涵宵宵的早睡日历</title>
+  <link rel="canonical" href="./">
+  <link rel="stylesheet" href="./styles.css?v=3">
+  <script defer src="./checkin.js?v=5-portable"></script>
+  <script defer src="./weather.js?v=2"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="frame topbar-inner">
+      <div class="brand"><span class="brand-mark" aria-hidden="true"><i></i></span><span>涵涵宵宵的早睡日历</span></div>
+      <button class="button button-outline top-share" type="button" data-share><span class="icon icon-share" aria-hidden="true"></span>分享</button>
+    </div>
+  </header>
+
+  <main class="frame dashboard">
+    <div class="page-heading">
+      <div class="page-information">
+        <h1>我的打卡</h1>
+        <div class="page-context"><p id="today-label" class="page-date"></p><button id="weather-button" class="weather-button" type="button" aria-haspopup="dialog"><span id="weather-icon" aria-hidden="true">☁</span><span id="weather-summary">设置当地天气</span></button></div>
+      </div>
+      <button id="manage-button" class="button button-outline theme-button" type="button" aria-haspopup="dialog"><span class="icon icon-layer" aria-hidden="true"></span>切换主题</button>
+    </div>
+    <p id="storage-warning" class="notice" role="alert" hidden></p>
+    <noscript><p class="notice">开启 JavaScript 后即可签到并查看日历。</p></noscript>
+
+    <div class="dashboard-grid">
+      <div class="primary-column">
+        <section class="hero" aria-labelledby="topic-title">
+          <div class="hero-content">
+            <div class="hero-labels"><span class="hero-label"><span class="status-dot" aria-hidden="true"></span><span id="hero-status">今日待打卡</span></span><span id="journey-day" class="journey-day" hidden></span></div>
+            <h2 id="topic-title">每日早睡签到</h2>
+            <p id="hero-detail">准备睡觉时，给今天的早睡打个卡。</p>
+            <div id="praise-panel" class="praise-panel" role="region" aria-label="宵宵的夸奖" hidden>
+              <div id="praise-lines" class="praise-lines" aria-live="off">
+                <p class="praise-current">今天的打卡进度已经保存，宵宵觉得涵涵真是最乖、最棒的小女孩！明天继续坚持早睡啊！</p>
+                <p aria-hidden="true">涵涵今天也记得给自己留一点休息时间，宵宵给你点个赞。晚安！</p>
+                <p aria-hidden="true">涵涵做到了今天的小约定。把手机放下，舒舒服服地睡一觉吧。</p>
+                <p aria-hidden="true">今天的早睡打卡又多了一枚。辛苦啦，涵涵，愿你睡个好觉！</p>
+              </div>
+              <button id="praise-control" class="praise-control" type="button" aria-label="暂停夸奖轮播" title="暂停夸奖轮播"><span aria-hidden="true"></span></button>
+            </div>
+            <div class="hero-actions">
+              <button id="check-in" class="button check-button" type="button" disabled><span class="icon icon-check" aria-hidden="true"></span><span id="check-label">今日打卡</span></button>
+              <div id="daily-gift" class="daily-gift" hidden><span class="gift-emblem" aria-hidden="true"><span class="gift-box"><i></i></span></span><div><strong>小宋的奖励</strong><span id="daily-gift-status">已获得奖励 0/2</span></div></div>
+            </div>
+            <p id="check-message" class="visually-hidden" role="status"></p>
+          </div>
+        </section>
+
+        <section class="card stats" aria-label="打卡统计">
+          <div class="stat">
+            <span class="stat-mark" aria-hidden="true">↗</span>
+            <div><p>连续打卡</p><div class="stat-value"><strong id="streak">0</strong><span> 天</span></div></div>
+          </div>
+          <div class="stat">
+            <span class="stat-mark stat-mark-gold" aria-hidden="true"><span class="icon icon-check"></span></span>
+            <div><p>累计打卡</p><div class="stat-value"><strong id="total">0</strong><span> 天</span></div></div>
+          </div>
+        </section>
+
+        <section class="card week-card" aria-labelledby="week-title">
+          <div class="card-heading"><h2 id="week-title">本周进度</h2><span id="week-count" class="week-count"></span></div>
+          <div id="week-days" class="week-days"></div>
+        </section>
+      </div>
+
+      <aside class="secondary-column" aria-label="日历和分享">
+        <section class="card calendar-card" aria-labelledby="calendar-title">
+          <div class="card-heading"><h2 id="calendar-title">打卡日历</h2></div>
+          <div class="calendar-controls">
+            <button id="previous-month" class="month-button" type="button" aria-label="上个月"><span class="chevron back" aria-hidden="true"></span></button>
+            <h3 id="calendar-month" aria-live="polite"></h3>
+            <button id="next-month" class="month-button" type="button" aria-label="下个月"><span class="chevron" aria-hidden="true"></span></button>
+          </div>
+          <div class="calendar-weekdays" aria-hidden="true"><span>一</span><span>二</span><span>三</span><span>四</span><span>五</span><span>六</span><span>日</span></div>
+          <div id="calendar-days" class="calendar-days" role="list" aria-label="当月打卡状态"></div>
+          <div class="calendar-key"><span><i class="key-checked"></i>已打卡</span><span><i class="key-today"></i>今天</span></div>
+          <button id="milestone-button-7" class="milestone-button" type="button" hidden>
+            <span class="gift-emblem" aria-hidden="true"><span class="gift-box"><i></i></span></span><span><strong>小宋的礼物🎁</strong><small></small></span>
+          </button>
+          <button id="milestone-button-31" class="milestone-button" type="button" hidden>
+            <span class="gift-emblem" aria-hidden="true"><span class="gift-box"><i></i></span></span><span><strong>小宋的礼物🎁</strong><small></small></span>
+          </button>
+        </section>
+
+        <section class="share-card" aria-labelledby="share-title">
+          <span class="share-mark" aria-hidden="true"><span class="icon icon-share"></span></span>
+          <div><h2 id="share-title">邀请朋友一起打卡</h2><p>把当前主题发给朋友，各自记录进度。</p></div>
+          <button class="button invite-button" type="button" data-share>分享主题</button>
+        </section>
+      </aside>
+    </div>
+    <footer>记录保存在当前浏览器 · 每天按北京时间更新</footer>
+  </main>
+
+  <dialog id="topic-dialog" aria-labelledby="topic-dialog-title">
+    <div class="dialog-heading"><h2 id="topic-dialog-title">打卡主题</h2><form method="dialog"><button class="close-button" aria-label="关闭" type="submit">×</button></form></div>
+    <div id="topic-list" class="topic-list"></div>
+    <form id="topic-form">
+      <label for="new-topic">新增主题</label>
+      <div class="input-row"><input id="new-topic" maxlength="24" required placeholder="例如：阅读 20 分钟" autocomplete="off"><button class="button solid-button" type="submit">添加</button></div>
+    </form>
+    <p id="topic-message" class="dialog-message" role="status"></p>
+  </dialog>
+
+  <dialog id="share-dialog" aria-labelledby="share-dialog-title">
+    <div class="dialog-heading"><h2 id="share-dialog-title">分享打卡主题</h2><form method="dialog"><button class="close-button" aria-label="关闭" type="submit">×</button></form></div>
+    <p class="dialog-description">朋友打开链接后就能为「<strong id="share-topic"></strong>」打卡。</p>
+    <label for="share-link">公开分享链接</label>
+    <input id="share-link" type="url" readonly>
+    <div class="dialog-actions"><button class="button solid-button" id="copy-link" type="button">复制链接</button><button class="button button-outline" id="native-share" type="button" hidden>更多分享</button></div>
+    <p id="share-message" class="dialog-message" role="status"></p>
+  </dialog>
+
+  <dialog id="weather-dialog" aria-labelledby="weather-title">
+    <div class="dialog-heading"><h2 id="weather-title">当地天气</h2><form method="dialog"><button class="close-button" aria-label="关闭" type="submit">×</button></form></div>
+    <p id="weather-detail" class="weather-detail" hidden></p>
+    <form id="weather-form">
+      <label for="weather-city">搜索城市</label>
+      <div class="input-row"><input id="weather-city" type="search" maxlength="70" minlength="2" required placeholder="例如：杭州、成都" autocomplete="off"><button class="button solid-button" type="submit">搜索</button></div>
+    </form>
+    <p id="weather-search-message" class="dialog-message" role="status"></p>
+    <div id="weather-results" class="topic-list weather-results"></div>
+    <button id="weather-locate" class="button button-outline" type="button">使用当前位置</button>
+    <p class="weather-source">定位需授权，使用附近区域获取天气。数据来自 <a href="https://open-meteo.com/" target="_blank" rel="noopener noreferrer">Open-Meteo</a>。</p>
+  </dialog>
+</body>
+</html>
